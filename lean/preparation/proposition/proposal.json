@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each length $N$, take unrestricted $A_0,A_1\\in\\mathbb C^{2\\times2}$ and independent $b_0,b_1\\in\\mathbb C^2$, and use the same $A_0,A_1$ at every site. The amplitudes are\n\n$$\n\\psi_w=b_0^{\\mathsf T}A_{w_1}\\cdots A_{w_N}b_1,\\qquad w\\in\\{0,1\\}^N.\n$$",
+      "id": "open-boundary-amplitudes",
+      "lean_fragment": "noncomputable def critchMortonOpenMpsState (n : ℕ) (A₀ A₁ : Matrix (Fin 2) (Fin 2) ℂ)\n    (b₀ b₁ : Fin 2 → ℂ) : (Fin n → Fin 2) → ℂ :=\n  fun w => dotProduct b₀\n    ((List.ofFn fun j => (![A₀, A₁] : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ) (w j)).prod\n      *ᵥ b₁)\n\n/-- The actual open-boundary model with the same two site matrices at every site. -/\ndef critchMortonOpenMps (n : ℕ) : Set ((Fin n → Fin 2) → ℂ) :=\n  {ψ | ∃ A₀ A₁ b₀ b₁, ψ = critchMortonOpenMpsState n A₀ A₁ b₀ b₁}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X_N=\\overline{\\mathrm{OB}}(2,2,N)\\subseteq\\mathbb C^{2^N}$ be the Zariski closure of the resulting amplitude tensors. For every integer $N\\ge4$ and every integer $0\\le a\\le N-3$, let $m_{N,a}$ be the improper marginal to the consecutive sites $a+1,a+2,a+3$.",
+      "id": "affine-closures",
+      "lean_fragment": "noncomputable def critchMortonOpenMpsIdeal (n : ℕ) : Ideal (MvPolynomial (Fin n → Fin 2) ℂ) :=\n  MvPolynomial.vanishingIdeal ℂ (critchMortonOpenMps n)\n\n/-- The affine Zariski closure of the open-boundary model. -/\ndef critchMortonOpenMpsClosure (n : ℕ) : Set ((Fin n → Fin 2) → ℂ) :=\n  MvPolynomial.zeroLocus ℂ (critchMortonOpenMpsIdeal n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X_N=\\overline{\\mathrm{OB}}(2,2,N)\\subseteq\\mathbb C^{2^N}$ be the Zariski closure of the resulting amplitude tensors. For every integer $N\\ge4$ and every integer $0\\le a\\le N-3$, let $m_{N,a}$ be the improper marginal to the consecutive sites $a+1,a+2,a+3$.\n\n$$\n(m_{N,a}\\psi)_t=\\sum_{u\\in\\{0,1\\}^a}\\sum_{v\\in\\{0,1\\}^{N-a-3}}\\psi_{utv},\\qquad t\\in\\{0,1\\}^3.\n$$",
+      "id": "every-consecutive-window",
+      "lean_fragment": "noncomputable def critchMortonImproperMarginal (n a : ℕ) (h : a + 3 ≤ n)\n    (ψ : (Fin n → Fin 2) → ℂ) : (Fin 3 → Fin 2) → ℂ :=\n  fun t => ∑ w : Fin n → Fin 2,\n    if (fun j : Fin 3 => w ⟨a + j.val, by omega⟩) = t then ψ w else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is each map $m_{N,a}\\colon X_N\\to X_3$ a birational equivalence?",
+      "id": "birational-equivalence",
+      "lean_fragment": "def critchMortonBirationalVia (n a : ℕ) (h : a + 3 ≤ n) : Prop :=\n  ∃ (g q : MvPolynomial (Fin 3 → Fin 2) ℂ)\n    (p : (Fin n → Fin 2) → MvPolynomial (Fin 3 → Fin 2) ℂ),\n    let marginal := critchMortonImproperMarginal n a h\n    let inverse := fun t w => MvPolynomial.eval t (p w) / MvPolynomial.eval t q\n    (∃ ψ ∈ critchMortonOpenMpsClosure n, MvPolynomial.eval (marginal ψ) g ≠ 0) ∧\n    (∀ t ∈ critchMortonOpenMpsClosure 3, MvPolynomial.eval t g ≠ 0 →\n      MvPolynomial.eval t q ≠ 0 ∧ inverse t ∈ critchMortonOpenMpsClosure n ∧\n      MvPolynomial.eval (marginal (inverse t)) g ≠ 0 ∧ marginal (inverse t) = t) ∧\n    (∀ ψ ∈ critchMortonOpenMpsClosure n, MvPolynomial.eval (marginal ψ) g ≠ 0 →\n      MvPolynomial.eval (marginal ψ) q ≠ 0 ∧ inverse (marginal ψ) = ψ)\n\n/-- Critch–Morton Conjecture 8 in affine coordinates. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n a : ℕ, 4 ≤ n → ∀ h : a + 3 ≤ n,\n    (critchMortonOpenMpsIdeal n).IsPrime ∧ (critchMortonOpenMpsIdeal 3).IsPrime ∧\n    Set.MapsTo (critchMortonImproperMarginal n a h)\n      (critchMortonOpenMpsClosure n) (critchMortonOpenMpsClosure 3) ∧\n    critchMortonBirationalVia n a h",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-92431cda1614dc725399607e8c320273f7d1bb72",
+  "reading": {
+    "en": {
+      "contribution": "For every length N ≥ 4 and every consecutive three-site window, the coherent amplitude-sum map between the two affine open-boundary MPS closures has a common-denominator rational inverse on a nonempty principal open and its preimage.",
+      "credit": "Andrew Critch and Jason Morton proposed Conjecture 8 in arXiv:1210.2812v1 (10 October 2012), retained it in the 2014 SIGMA version, and described the length-three quartic in Theorem 7. The fixed TrureTuring result proves the coordinate inverse and the two prime ideals. The companion Blueprint records Haobo Ma and Wenlin Zhang’s reconstruction and gauge supplier under CC BY 4.0.",
+      "motivation": "The conjecture makes each three-site amplitude observation a system of rational coordinates for generic longer open-boundary binary bond-two states. It relates the full-length varieties to one fixed quartic hypersurface.",
+      "statement": "For each length $N$, take unrestricted $A_0,A_1\\in\\mathbb C^{2\\times2}$ and independent $b_0,b_1\\in\\mathbb C^2$, and use the same $A_0,A_1$ at every site. The amplitudes are\n\n$$\n\\psi_w=b_0^{\\mathsf T}A_{w_1}\\cdots A_{w_N}b_1,\\qquad w\\in\\{0,1\\}^N.\n$$\n\nLet $X_N=\\overline{\\mathrm{OB}}(2,2,N)\\subseteq\\mathbb C^{2^N}$ be the Zariski closure of the resulting amplitude tensors. For every integer $N\\ge4$ and every integer $0\\le a\\le N-3$, let $m_{N,a}$ be the improper marginal to the consecutive sites $a+1,a+2,a+3$.\n\n$$\n(m_{N,a}\\psi)_t=\\sum_{u\\in\\{0,1\\}^a}\\sum_{v\\in\\{0,1\\}^{N-a-3}}\\psi_{utv},\\qquad t\\in\\{0,1\\}^3.\n$$\n\nIs each map $m_{N,a}\\colon X_N\\to X_3$ a birational equivalence?",
+      "title": "Critch–Morton Conjecture 8 on three-site marginals of open-boundary matrix product states"
+    },
+    "zh": {
+      "contribution": "对每个长度 N ≥ 4 及每个连续三位点窗口，开放边界态仿射闭包之间的振幅求和映射在非空主开集及其原像上具有公共分母的有理逆。",
+      "credit": "Andrew Critch 和 Jason Morton 于 2012 年 10 月 10 日在 arXiv:1210.2812v1 提出猜想 8，2014 年 SIGMA 版沿用该猜想，并在定理 7 描述三位点四次超曲面。固定 TrureTuring 定理证明有理逆与两个理想的素性。配套 Blueprint 记载 Haobo Ma 和 Wenlin Zhang 的重构及规范变换论证采用 CC BY 4.0。",
+      "motivation": "该猜想断言，每个三位点振幅观测都为一般的长链开放边界二元键维数二矩阵乘积态提供一组有理坐标，从而将所有这些长度的态簇与同一个四次超曲面联系起来。",
+      "statement": "对每个长度 $N$，任取 $A_0,A_1\\in\\mathbb C^{2\\times2}$ 及两个独立边界向量 $b_0,b_1\\in\\mathbb C^2$，在所有位点使用同一对矩阵。振幅为\n\n$$\n\\psi_w=b_0^{\\mathsf T}A_{w_1}\\cdots A_{w_N}b_1,\\qquad w\\in\\{0,1\\}^N.\n$$\n\n记这些振幅张量的 Zariski 闭包为 $X_N=\\overline{\\mathrm{OB}}(2,2,N)\\subseteq\\mathbb C^{2^N}$。对每个整数 $N\\ge4$ 和每个整数 $0\\le a\\le N-3$，记 $m_{N,a}$ 为保留连续位点 $a+1,a+2,a+3$ 的非正规边缘化。\n\n$$\n(m_{N,a}\\psi)_t=\\sum_{u\\in\\{0,1\\}^a}\\sum_{v\\in\\{0,1\\}^{N-a-3}}\\psi_{utv},\\qquad t\\in\\{0,1\\}^3.\n$$\n\n每个映射 $m_{N,a}\\colon X_N\\to X_3$ 都是双有理等价吗？",
+      "title": "Critch–Morton 猜想 8：开放边界矩阵乘积态三位点边缘化的双有理性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-222529-2BF4-CritchMortonC8OpenBoundaryMPSBirationality",
+  "review_scope": {
+    "boundary_cases": "N=4 is included. The first and last window use an empty prefix or suffix, respectively. Every interior window is included and X_3 is the common target.",
+    "correspondence": {
+      "conclusion": "Each three-site amplitude marginal is birational. The prime ideals certify irreducibility and the two inverse identities on a nonempty principal open and its preimage exhibit the birational isomorphism.",
+      "correspondence": "The frozen README and portal preparation reproduce the English mathematical text. The Chinese mathematical text matches the accepted publication. The formal target and portal Lean input are byte-identical and agree with the review endpoint digest. The Lean definitions expand the model and linear observation in the original coordinates.",
+      "definitions": "Complex binary bond-two open-boundary amplitudes, affine Zariski closures, all N−2 linear three-site amplitude marginals, and their rational inverses.",
+      "hypotheses": "For all lengths N≥4 and all starts 0≤a≤N−3. The two complex boundary vectors are varying parameters and each of the two matrices is shared across sites.",
+      "reviewer": "site-review-18t8JhRoL6HGxTmDT7Ja7kaN8g1bs_8nrl7cOVW-zz8",
+      "scope": "The formulation covers Conjecture 8 as a whole. Conjecture 9 concerns reduced densities of the open-boundary model. Conjectures 10 and 12 concern periodic states. The general representability, periodic ideal and dimension questions have distinct mathematical claims.",
+      "source_statement": "arXiv:1210.2812v4, §2, printed and PDF p. 6, Conjecture 8, with the preceding amplitude-sum paragraph and Eq. (2) on p. 5. The SIGMA version agrees. The same positive claim appeared in arXiv:1210.2812v1, §II p. 4, on 10 October 2012."
+    },
+    "dependencies": "Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and Lean 4.35.0. The complete coordinate proof invokes result and outside_sum at TrureTuring e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+    "domains": "Finite binary words, arbitrary complex 2×2 matrices and complex two-coordinate boundaries, complex amplitude tensors and complex affine Zariski closures.",
+    "nonvacuity": "Each principal open of the target is witnessed through a source point. The global maps-to-closure condition and prime ideals make the nonempty principal opens dense in the two irreducible varieties.",
+    "preparer": "site-publication-92431cda1614dc725399607e8c320273f7d1bb72",
+    "reviewer": "site-review-18t8JhRoL6HGxTmDT7Ja7kaN8g1bs_8nrl7cOVW-zz8",
+    "source_sha256": "af147f1ad300bffebc4a916e9dbeb347f5a3d987c0378063f3062a6d2d640950",
+    "target_digest": "a20e2fe5ff8560dc94cef2f9c176608847de0f1a6f403144ac5417347e251343"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrew Critch",
+      "Jason Morton"
+    ],
+    "locator": "arXiv:1210.2812v4, §2, Conjecture 8, printed and PDF p. 6. Formula (2) and the definition of the model are on p. 5. The paragraph before Conjecture 8 defines the amplitude sum.",
+    "path": "README.md",
+    "prior_credit": "Andrew Critch and Jason Morton posed the conjecture in 2012 and retained it in the 2014 journal version. Their Theorem 7 identifies the three-site target as a quartic hypersurface. TrureTuring PR #25792 and the pinned Blueprint give a written positive solution by Cramer reconstruction and gauge uniqueness. The pinned companion Blueprint credits Haobo Ma and Wenlin Zhang's Conjecture 8 reconstruction and gauge supplier under CC BY 4.0.",
+    "revision": "92431cda1614dc725399607e8c320273f7d1bb72",
+    "sha256": "af147f1ad300bffebc4a916e9dbeb347f5a3d987c0378063f3062a6d2d640950"
+  },
+  "source_digest": "af147f1ad300bffebc4a916e9dbeb347f5a3d987c0378063f3062a6d2d640950",
+  "sources": {
+    "README.md": {
+      "sha256": "af147f1ad300bffebc4a916e9dbeb347f5a3d987c0378063f3062a6d2d640950"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Complex.Basic\nimport Mathlib.Data.Matrix.Mul\nimport Mathlib.RingTheory.Nullstellensatz\nimport Mathlib.Tactic\n\nopen scoped BigOperators Matrix\n\n/-- The amplitudes of a binary bond-two MPS with two open boundaries. -/\nnoncomputable def critchMortonOpenMpsState (n : ℕ) (A₀ A₁ : Matrix (Fin 2) (Fin 2) ℂ)\n    (b₀ b₁ : Fin 2 → ℂ) : (Fin n → Fin 2) → ℂ :=\n  fun w => dotProduct b₀\n    ((List.ofFn fun j => (![A₀, A₁] : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ) (w j)).prod\n      *ᵥ b₁)\n\n/-- The actual open-boundary model with the same two site matrices at every site. -/\ndef critchMortonOpenMps (n : ℕ) : Set ((Fin n → Fin 2) → ℂ) :=\n  {ψ | ∃ A₀ A₁ b₀ b₁, ψ = critchMortonOpenMpsState n A₀ A₁ b₀ b₁}\n\n/-- The ideal of complex polynomials vanishing on the actual model. -/\nnoncomputable def critchMortonOpenMpsIdeal (n : ℕ) : Ideal (MvPolynomial (Fin n → Fin 2) ℂ) :=\n  MvPolynomial.vanishingIdeal ℂ (critchMortonOpenMps n)\n\n/-- The affine Zariski closure of the open-boundary model. -/\ndef critchMortonOpenMpsClosure (n : ℕ) : Set ((Fin n → Fin 2) → ℂ) :=\n  MvPolynomial.zeroLocus ℂ (critchMortonOpenMpsIdeal n)\n\n/-- Sum amplitudes over every site outside the consecutive triple starting at `a`. -/\nnoncomputable def critchMortonImproperMarginal (n a : ℕ) (h : a + 3 ≤ n)\n    (ψ : (Fin n → Fin 2) → ℂ) : (Fin 3 → Fin 2) → ℂ :=\n  fun t => ∑ w : Fin n → Fin 2,\n    if (fun j : Fin 3 => w ⟨a + j.val, by omega⟩) = t then ψ w else 0\n\n/-- A single rational inverse on a nonempty principal open of the target and its preimage. -/\ndef critchMortonBirationalVia (n a : ℕ) (h : a + 3 ≤ n) : Prop :=\n  ∃ (g q : MvPolynomial (Fin 3 → Fin 2) ℂ)\n    (p : (Fin n → Fin 2) → MvPolynomial (Fin 3 → Fin 2) ℂ),\n    let marginal := critchMortonImproperMarginal n a h\n    let inverse := fun t w => MvPolynomial.eval t (p w) / MvPolynomial.eval t q\n    (∃ ψ ∈ critchMortonOpenMpsClosure n, MvPolynomial.eval (marginal ψ) g ≠ 0) ∧\n    (∀ t ∈ critchMortonOpenMpsClosure 3, MvPolynomial.eval t g ≠ 0 →\n      MvPolynomial.eval t q ≠ 0 ∧ inverse t ∈ critchMortonOpenMpsClosure n ∧\n      MvPolynomial.eval (marginal (inverse t)) g ≠ 0 ∧ marginal (inverse t) = t) ∧\n    (∀ ψ ∈ critchMortonOpenMpsClosure n, MvPolynomial.eval (marginal ψ) g ≠ 0 →\n      MvPolynomial.eval (marginal ψ) q ≠ 0 ∧ inverse (marginal ψ) = ψ)\n\n/-- Critch–Morton Conjecture 8 in affine coordinates. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n a : ℕ, 4 ≤ n → ∀ h : a + 3 ≤ n,\n    (critchMortonOpenMpsIdeal n).IsPrime ∧ (critchMortonOpenMpsIdeal 3).IsPrime ∧\n    Set.MapsTo (critchMortonImproperMarginal n a h)\n      (critchMortonOpenMpsClosure n) (critchMortonOpenMpsClosure 3) ∧\n    critchMortonBirationalVia n a h\n",
+    "state": "preparing",
+    "target_digest": "a20e2fe5ff8560dc94cef2f9c176608847de0f1a6f403144ac5417347e251343"
+  },
+  "target_id": "proposition"
+}

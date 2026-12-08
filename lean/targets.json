@@ -24,6 +24,30 @@
           "value": "该猜想断言，每个三位点振幅观测都为一般的长链开放边界二元键维数二矩阵乘积态提供一组有理坐标，从而将所有这些长度的态簇与同一个四次超曲面联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "N=4 is included. The first and last window use an empty prefix or suffix, respectively. Every interior window is included and X_3 is the common target.",
+        "correspondence": {
+          "conclusion": "Each three-site amplitude marginal is birational. The prime ideals certify irreducibility and the two inverse identities on a nonempty principal open and its preimage exhibit the birational isomorphism.",
+          "correspondence": "The frozen README and portal preparation reproduce the English mathematical text. The Chinese mathematical text matches the accepted publication. The formal target and portal Lean input are byte-identical and agree with the review endpoint digest. The Lean definitions expand the model and linear observation in the original coordinates.",
+          "definitions": "Complex binary bond-two open-boundary amplitudes, affine Zariski closures, all N−2 linear three-site amplitude marginals, and their rational inverses.",
+          "hypotheses": "For all lengths N≥4 and all starts 0≤a≤N−3. The two complex boundary vectors are varying parameters and each of the two matrices is shared across sites.",
+          "reviewer": "site-review-18t8JhRoL6HGxTmDT7Ja7kaN8g1bs_8nrl7cOVW-zz8",
+          "scope": "The formulation covers Conjecture 8 as a whole. Conjecture 9 concerns reduced densities of the open-boundary model. Conjectures 10 and 12 concern periodic states. The general representability, periodic ideal and dimension questions have distinct mathematical claims.",
+          "source_statement": "arXiv:1210.2812v4, §2, printed and PDF p. 6, Conjecture 8, with the preceding amplitude-sum paragraph and Eq. (2) on p. 5. The SIGMA version agrees. The same positive claim appeared in arXiv:1210.2812v1, §II p. 4, on 10 October 2012."
+        },
+        "dependencies": "Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and Lean 4.35.0. The complete coordinate proof invokes result and outside_sum at TrureTuring e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+        "domains": "Finite binary words, arbitrary complex 2×2 matrices and complex two-coordinate boundaries, complex amplitude tensors and complex affine Zariski closures.",
+        "evidence": {
+          "audit_sha256": "acf78bd0ecca692115a23178ed303164f28c4ed2ba9bc54f7d188012aef50ba1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f5d8ee8b4a2a5784f68b42aca13d3cbc1955070743b7ab5bb1c111f4f9d1145"
+        },
+        "nonvacuity": "Each principal open of the target is witnessed through a source point. The global maps-to-closure condition and prime ideals make the nonempty principal opens dense in the two irreducible varieties.",
+        "preparer": "site-publication-92431cda1614dc725399607e8c320273f7d1bb72",
+        "reviewer": "site-review-18t8JhRoL6HGxTmDT7Ja7kaN8g1bs_8nrl7cOVW-zz8",
+        "source_sha256": "af147f1ad300bffebc4a916e9dbeb347f5a3d987c0378063f3062a6d2d640950",
+        "target_digest": "a20e2fe5ff8560dc94cef2f9c176608847de0f1a6f403144ac5417347e251343"
+      },
       "source": {
         "authors": [
           "Andrew Critch",
@@ -35,7 +59,7 @@
         "revision": "92431cda1614dc725399607e8c320273f7d1bb72",
         "sha256": "af147f1ad300bffebc4a916e9dbeb347f5a3d987c0378063f3062a6d2d640950"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a20e2fe5ff8560dc94cef2f9c176608847de0f1a6f403144ac5417347e251343"
     }
   }

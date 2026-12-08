@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and nonzero parameters are allowed. Length three defines the recipient model. The main conjecture begins at length four.",
+      "clause": "open-boundary-amplitudes",
+      "conclusion": "The existential image consists exactly of the amplitudes given by Eq. (2).",
+      "definitions": "List.ofFn orders the matrices by site. Its product multiplies the right boundary, and the bilinear dotProduct contracts with the ordinary transpose of the left boundary. The same pair is supplied at every site.",
+      "dependencies": "Complex matrices, ordered finite matrix multiplication, matrix-vector multiplication and dotProduct.",
+      "hypotheses": "D=d=2 with open boundaries. The boundary vectors are independently chosen parameters, with arbitrary entries and norm.",
+      "nonvacuity": "The parametrization is defined on every parameter tuple. Choosing all matrices to be identity and both boundary vectors to be the first standard vector gives a nonzero state.",
+      "quantifiers": "Each N has all complex entries of two 2×2 matrices and two freely chosen two-coordinate boundary vectors as parameters. Words are all binary strings of length N.",
+      "scope_and_credit": "Critch and Morton, arXiv:1210.2812v4, §2, p. 5, Eq. (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closure includes all limits represented in these Zariski-closed coordinate sets. Length three is covered by the same construction.",
+      "clause": "affine-closures",
+      "conclusion": "The source and target are X_N and X_3. Their vanishing ideals are prime, which gives irreducibility over ℂ.",
+      "definitions": "MvPolynomial.vanishingIdeal collects all polynomials zero on the image. MvPolynomial.zeroLocus of that ideal is the affine Zariski closure.",
+      "dependencies": "Mathlib vanishing ideals, zero loci and the affine Nullstellensatz. The fixed TrureTuring result supplies the primeness assertions.",
+      "hypotheses": "The coefficient field is ℂ and the model is the parametrized amplitude set above.",
+      "nonvacuity": "The parametrized models are nonempty and contained in their respective closures. The prime ideals follow from polynomial parametrizations by affine space.",
+      "quantifiers": "The source length and length three each have a polynomial ring indexed by all their binary words.",
+      "scope_and_credit": "Critch and Morton define the closure in §2, p. 5. Their Theorem 7 characterizes X_3 as a quartic hypersurface.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a=0 and a=N−3 are included. Each empty exterior block contributes the single empty word, corresponding to the identity matrix.",
+      "clause": "every-consecutive-window",
+      "conclusion": "The Lean linear map is the prescribed double sum. Each model state maps into the three-site model by absorbing powers of A₀+A₁ into the two boundary vectors. Pullback of vanishing polynomials extends this to the closures.",
+      "definitions": "The Lean sum over w includes ψ(w) precisely when its three coordinates at a+j, j∈Fin 3, give t. Each such word uniquely splits into a prefix, t, and a suffix.",
+      "dependencies": "Fin, finite sums and the fixed TrureTuring outside_sum lemma. Solution.lean proves the global MapsTo conjunct by polynomial pullback.",
+      "hypotheses": "The inequality a+3≤N is the complete window bound.",
+      "nonvacuity": "There are N−2 windows and 2^(N−3) compatible words for each output word. Length four already has two windows.",
+      "quantifiers": "For every natural N ≥ 4 and every natural a with a+3≤N. For each triple t, sum over all binary length-N words with that triple at the specified positions.",
+      "scope_and_credit": "Critch and Morton, §2, p. 6, the marginal definition and Conjecture 8. Both arXiv v1 and v4 specify summing the remaining indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chart can depend on N,a. All length-four and end windows are covered.",
+      "clause": "birational-equivalence",
+      "conclusion": "The target chart has representatives in the source chart and the stated rational formula recovers each source point there. The formal target also asserts the global maps-to-closure property.",
+      "definitions": "The chart is g(t)≠0, with common denominator q(t) and inverse coordinates p(w)(t)/q(t). With global MapsTo and the two prime ideals, the two identities give mutually inverse morphisms on nonempty dense opens.",
+      "dependencies": "Affine polynomial morphisms, principal opens, MvPolynomial evaluation, and the fixed result and outside_sum declarations at e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+      "hypotheses": "There is a source point with g nonzero at its marginal. Both identities require membership in the appropriate closure and nonvanishing of g.",
+      "nonvacuity": "A concrete three-site witness has nonzero chart polynomial. Upstream result gives its lift at each N,a.",
+      "quantifiers": "For every N≥4 and every admissible a, there are g, q and one numerator polynomial p(w) per source coordinate. The inverse identities quantify over all points in the target principal open and all points in its preimage.",
+      "scope_and_credit": "Critch and Morton, Conjecture 8, §2 p. 6. TrureTuring PR #25792 and the fixed Blueprint establish the positive result. The fixed companion Blueprint credits Haobo Ma and Wenlin Zhang for the reconstruction and gauge supplier.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f5d8ee8b4a2a5784f68b42aca13d3cbc1955070743b7ab5bb1c111f4f9d1145",
+  "repository": "lean4human/L4H-20261208-222529-2BF4-CritchMortonC8OpenBoundaryMPSBirationality",
+  "reviewer_operation": "site-review-18t8JhRoL6HGxTmDT7Ja7kaN8g1bs_8nrl7cOVW-zz8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The official journal PDF, arXiv v4 and the earliest arXiv v1 establish the authors, scope and original conjecture. The full statement follows from the exact site model, closure, all-window amplitude sum and two rational inverse identities in the frozen target. Conversely, a birational morphism of these irreducible affine varieties restricts to an isomorphism over a dense open, which can be shrunk to a principal open where the finitely many rational coordinates have a common nonzero denominator. The inverse identity holds on the full preimage by equality of regular functions on a dense open of the irreducible source. The complete source matches the original publication and the production Target.lean matches its digest. The supplied public and management snapshots and later queue reveal one record for this conjecture.",
+  "source_digest": "af147f1ad300bffebc4a916e9dbeb347f5a3d987c0378063f3062a6d2d640950",
+  "target_id": "proposition"
+}
